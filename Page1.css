@@ -45,7 +45,32 @@ a:hover {
     font-family: Georgia, 'Times New Roman', Times, serif;
 }
 .back{
-    background-color: white;
+        /* Background image for Page1. Place your image at: PROJECT/IMAGES/homebg.jpg
+             or update the URL below to match your file name. */
+        --bg-zoom: 100%; /* lower = more zoomed-out (shows more of the image). Change this value to taste. */
+        background-image: url('IMAGES/homebg.jpg');
+        /* Use percentage width for the image so it's easier to "zoom out" by reducing --bg-zoom */
+        background-size: var(--bg-zoom) auto;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        /* fallback color while image loads or if missing */
+        background-color: #e3f2fd;
+        position: relative; /* needed for overlay pseudo-element */
+}
+
+/* On small screens use cover to avoid large empty margins when image is small */
+@media (max-width:700px) {
+    .back { background-size: cover; background-attachment: scroll; }
+}
+
+/* subtle overlay so text remains readable over busy images */
+.back::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* background: rgba(255,255,255,0.25); */
+    pointer-events: none;
 }
 
 
@@ -67,6 +92,210 @@ color: #00796b;
   color: #051650;
 }
 
+
+.dog-section {
+        display: flex;
+        align-items: center;      /* Align dog + text vertically */
+        justify-content: center;  /* Keep the whole block centered */
+        margin-top: 50px;
+}
+
+.dog-left .dog-img {
+        width: 300px;             /* slightly smaller so it doesn't dominate */
+        max-width: 100%;
+        border-radius: 16px;
+        box-shadow: 0 18px 38px rgba(3,44,76,0.08);
+        transform-origin: center;
+        transition: transform 420ms ease, box-shadow 320ms ease;
+        position: relative; /* bring above the glass overlay */
+        z-index: 2;
+}
+
+/* Glass blur for the dog card background while keeping the dog image sharp */
+.dog-left {
+    position: relative;
+}
+.dog-left::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.26); /* fallback translucent layer */
+    pointer-events: none;
+    z-index: 1; /* below the image (which has z-index:2) */
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: backdrop-filter 260ms ease, background 260ms ease;
+}
+.dog-left:hover::before {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    background: rgba(255,255,255,0.18);
+}
+
+/* Hero card look */
+.hero-card {
+    /* patterned background with a soft white overlay so text stays readable
+       Place your image at: PROJECT/IMAGES/paw-pattern.png */
+    background:
+        linear-gradient(180deg, rgba(255, 240, 240, 0.527), rgba(255,255,255,0.72)),
+        url('IMAGES/herobg.png');
+    background-repeat: repeat;
+    background-position: center top;
+    background-size: 520px; /* tune this for pattern scale */
+    border-radius: 18px;
+    padding: 28px 32px;
+    max-width: 1100px;
+    margin: 28px auto;
+    box-shadow: 0 12px 36px rgba(2,40,70,0.06);
+    display: flex;
+    gap: 36px;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 40px;
+    line-height: 1.02;
+    margin: 0 0 10px 0;
+    color: #0b6f63; /* keeps the green tone */
+    font-family: 'Baloo 2', Georgia, 'Times New Roman', Times, serif;
+    letter-spacing: -0.6px;
+    transform-origin: left center;
+    animation: heroTitleIn 700ms cubic-bezier(.2,.9,.2,1) both;
+}
+.hero-sub {
+    margin: 0 0 16px 0;
+    color: #073c39;
+    opacity: 0.95;
+    max-width: 520px;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.2px;
+    animation: heroSubIn 900ms cubic-bezier(.2,.9,.2,1) both;
+}
+
+/* Typewriter container must allow wrapping and stay within hero card */
+.typewriter {
+    display: inline-block;
+    white-space: normal;      /* allow wrapping */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    vertical-align: middle;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-weight: 300;
+    line-height: 1.25; /* consistent line height for predictable wrapping */
+    /* Reserve enough space so switching phrases doesn't suddenly change layout */
+    min-height: calc(1.25em * 2.4); /* ~2.4 lines worth of height; adjust if you want more/less */
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+.typewriter::after {
+    content: '|';
+    display: inline-block;
+    margin-left: 8px;
+    color: #0b6f63;
+    animation: caretBlink 1s steps(1) infinite;
+}
+/* Fade helper used during phrase switch to avoid abrupt deleting visual shifts */
+.typewriter.fade-out {
+    opacity: 0;
+    transform: translateY(-6px);
+}
+@keyframes caretBlink { 0%,50%{opacity:1} 51%,100%{opacity:0} }
+
+.cta-row { display: flex; gap: 12px; align-items: center; margin-top: 6px; }
+/* CTA wrappers: subtle orange glow behind the image without large colored boxes */
+.btn-cta {
+    padding: 8px; /* small padding creates breathing room for the glow */
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-block;
+    background: rgba(255, 182, 80, 0.86); /* soft warm orange background */
+    box-shadow: 0 8px 20px rgba(255,165,0,0.08);
+    transition: transform 200ms ease, box-shadow 200ms ease, background 180ms ease;
+}
+.btn-cta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px rgba(255,140,0,0.18), 0 6px 18px rgba(5,22,80,0.06);
+    background: rgba(255,165,0,0.10);
+}
+.btn-cta:active { transform: translateY(-2px); }
+.btn-cta:focus { outline: 3px solid rgba(255,165,0,0.18); outline-offset: 3px; }
+
+.btn-ghost {
+    background: transparent;
+    color: #051650;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 2px solid rgba(5,22,80,0.06);
+    text-decoration: none;
+}
+
+.paw-row { margin-top: 14px; }
+.paw-emoji { font-size: 20px; margin-right: 8px; opacity: 0.92; transform: translateY(0); display: inline-block; }
+.paw-emoji:nth-child(1) { animation: wag 3.2s ease-in-out infinite 0.2s; }
+.paw-emoji:nth-child(2) { animation: wag 3.2s ease-in-out infinite 0.4s; }
+.paw-emoji:nth-child(3) { animation: wag 3.2s ease-in-out infinite 0.6s; }
+@keyframes wag { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0); } }
+
+@keyframes heroTitleIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes heroSubIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* image used in place of Browse Pets button */
+.browse-img {
+    width: 100px;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.btn-cta:hover .browse-img { transform: scale(1.04); filter: saturate(1.04); }
+
+/* Help image (replaces How to Help) - make behaviour identical to Browse Pets */
+.btn-help {
+    /* same glow + spacing as .btn-cta to keep behavior identical */
+    padding: 8px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: inline-block;
+    background: rgba(255, 182, 80, 0.86);
+    box-shadow: 0 8px 20px rgba(255,165,0,0.08);
+    transition: transform 200ms ease, box-shadow 200ms ease, background 180ms ease;
+}
+.btn-help:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px rgba(255,140,0,0.18), 0 6px 18px rgba(5,22,80,0.06);
+    background: rgba(255,165,0,0.10);
+}
+.btn-help:active { transform: translateY(-2px); }
+.btn-help:focus { outline: 3px solid rgba(255,165,0,0.18); outline-offset: 3px; }
+.help-img { width: 100px; height: auto; display: block; border-radius: 10px; transition: transform 180ms ease, box-shadow 180ms ease; }
+.btn-help:active .help-img { transform: scale(1.01); }
+.btn-help:focus-visible .help-img { outline: 2px solid rgba(255,165,0,0.14); outline-offset: 4px; }
+
+.dog-right {
+    margin-left: 150px;        /* Space between dog and text */
+    max-width: 500px;
+}
+
+.dog-right h2 {
+    font-size: 32px;
+    font-family: 'Georgia', serif;
+    color: #003638;
+    margin-bottom: 15px;
+}
+
+.small-icon {
+    width: 200px;
+    height: auto;
+}
 
 .review-container {
   display: flex;

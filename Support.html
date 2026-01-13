@@ -10,7 +10,7 @@
         <ul>
             <li class="b">Pawfect Match </li>
             <div class="nav-links">
-            <li><a href="Page1.html">Home</a></li>
+                    <li><a href="Page1.php">Home</a></li>
             <li><a href="aboutus.html">About Us</a></li>
             <li><a href="Vol.html">Volunteering</a></li>
             <li><a href="#">Support</a></li>
@@ -32,10 +32,10 @@
 
   <section class="contact">
     <h2>Contact Us</h2>
-    <form>
-      <input type="text" placeholder="Your Name" required>
-      <input type="email" placeholder="Your Email" required>
-      <textarea rows="4" placeholder="Your Message" required></textarea>
+    <form action="Support.php" method="POST">
+      <input name="name" type="text" placeholder="Your Name" required>
+      <input name="email" type="email" placeholder="Your Email" required>
+      <textarea name="message" rows="4" placeholder="Your Message" required></textarea>
       <button type="submit">Submit</button>
     </form>
   </section>

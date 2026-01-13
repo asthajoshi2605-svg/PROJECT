@@ -1,255 +1,299 @@
-/* Pets.css - aligned with the same look as other pages (Vol.css / site-wide styles) */
+/* Pets.css styled to match Page1.css */
 
-:root{
-    --brand:#2c7a7b;
-    --brand-dark:#24635f;
-    --bg:#f4f7f8;
-    --muted:#6b7280;
-    --card:#ffffff;
-    --accent:#e6fffb;
-    --accent-2:#d1f6f2;
-    --text:#0f1724;
-    --glass: rgba(255,255,255,0.6);
-    --shadow: 0 6px 24px rgba(16,24,40,0.08);
-    --radius:12px;
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: #e3f2fd; /* Same as Page1 */
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-*{box-sizing:border-box}
-html,body{height:100%}
-body{
-    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    margin:0;
-    background:linear-gradient(180deg,var(--bg) 0%, #eef6f5 100%);
-    color:var(--text);
-    -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
-    line-height:1.45;
+/* NAVIGATION BAR (copied from Page1.css) */
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    height: 100px;
+    line-height: 80px;
+    background-color: #051650;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    padding-right: 20px;
 }
 
-/* NAV */
-.nav-bar{
-    background:linear-gradient(90deg,var(--brand) 0%, var(--brand-dark) 100%);
-    color:#fff;
-    padding:14px 24px;
-    box-shadow: 0 2px 6px rgba(12,20,18,0.08);
-    position:sticky;
-    top:0;
-    z-index:50;
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
 }
-.nav-bar ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:18px;max-width:1100px;margin-inline:auto}
-.nav-bar .b{font-weight:800;margin-right:6px;font-size:1.1rem;letter-spacing:0.2px}
-.nav-links{display:flex;gap:10px;margin-left:auto}
-.nav-links li{list-style:none}
-.nav-links a{
-    color:#fff;
-    text-decoration:none;
+
+.nav-links li {
+    line-height: normal;
+}
+
+a {
+    display: block;
+    padding: 20px 20px;
+    border-radius: 6px;
+    color: antiquewhite;
+    text-decoration: none;
+}
+
+a:hover {
+    background-color: #FFD6A5;
+    color: #051650;
+}
+
+.b {
+    font-size: 40px;
+    font-weight: bold;
+    padding-left: 50px;
+    color: #98ff98;
+    text-decoration: none;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+/* MAIN CONTENT*/
+.container {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 16px;
+}
+
+.page-title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-align: center;
+    font-size: 48px;
+}
+
+
+/* FILTER SECTION */
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 18px 0;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 8px 28px rgba(6,30,70,0.08);
+    justify-content: space-between;
+}
+
+.type-filters {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.type-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 8px 14px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #1f2937;
+}
+
+.type-btn::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #9ac0ff;
+    background: #fff;
+    display: inline-block;
+}
+
+.type-btn.active {
+    background: #f4f9ff;
+    border: 1px solid rgba(104,160,255,0.15);
+}
+
+.type-btn.active::before {
+    background: #2b78ff;
+    border-color: #2b78ff;
+}
+
+.species-group{ display:flex; align-items:center; gap:10px; margin-left:8px }
+.species-label{ font-weight:700; color:#1f2937 }
+
+#speciesSelect {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #e6eefc;
+    background: #fff;
+    min-width: 180px;
+}
+
+/* search input floats to the right */
+#searchInput {
+    padding: 14px 18px;
+    border-radius: 18px;
+    border: 1px solid #e6eefc;
+    min-width: 300px;
+    margin-left: auto;
+    box-shadow: 0 6px 18px rgba(6,30,70,0.04);
+}
+
+/* PET CARDS */
+.pets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.pet-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+.pet-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.pet-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.1rem;
+    color: #003638;
+}
+
+.pet-card .meta {
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.pet-card p {
+    margin: 0 0 8px 0;
+    color: #333;
+}
+
+/* Flash messages */
+.flash{padding:12px 16px;border-radius:10px;margin-bottom:16px;max-width:1100px;margin-left:auto;margin-right:auto}
+.flash-success{background:linear-gradient(90deg,#ecffef,#f0fff5);color:#0a7a3a;border:1px solid #ccf3d6}
+.flash-error{background:#ffecec;color:#b00020;border:1px solid #ffd6d6}
+
+/* Adopt button */
+.adopt-form { margin-top: 12px }
+.adopt-btn {
+    display: inline-block;
+    background: linear-gradient(90deg,#2b78ff 0%,#5bb6ff 100%);
+    color: #fff;
+    border: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(43,120,255,0.18);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+.adopt-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(43,120,255,0.24); }
+.adopt-btn:active { transform: translateY(0); opacity: 0.95 }
+.adopt-btn[disabled]{ opacity: .6; cursor: not-allowed }
+
+/* Inline animated toast inside pet card */
+.card-toast{
+    margin-top:10px;
     padding:8px 12px;
-    border-radius:8px;
-    display:inline-block;
-    font-weight:600;
-    opacity:0.95;
-    transition:transform .12s ease, background .12s ease, opacity .12s ease;
-}
-.nav-links a:hover{ background: rgba(255,255,255,0.08); transform:translateY(-2px); opacity:1; }
-
-
-/* LAYOUT */
-.container{
-    max-width:1100px;
-    margin:28px auto;
-    padding:16px;
-}
-.container h1{
-    margin:6px 0 16px;
-    font-size:1.6rem;
-    letter-spacing:0.2px;
-    color:var(--text);
-    display:flex;
-    align-items:center;
-    gap:12px;
-}
-
-/* Filters area - consistent with form spacing used in Vol.css */
-.filters{
-    display:flex;
-    gap:12px;
-    align-items:center;
-    margin-bottom:18px;
-    flex-wrap:wrap;
-    background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));
-    padding:12px;
     border-radius:10px;
-    box-shadow: var(--shadow);
-    border:1px solid rgba(0,0,0,0.03);
-}
-.type-filters{display:flex;gap:8px;align-items:center}
-.type-filters label{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:6px 10px;
-    border-radius:999px;
-    background:rgba(0,0,0,0.03);
-    cursor:pointer;
-    font-weight:600;
-    color:var(--muted);
-    transition:background .12s ease, color .12s ease, transform .12s ease;
-}
-
-.type-filters input{display:none}
-.type-filters label.active, .type-filters label:hover{
-    background:var(--accent-2);
-    color:var(--brand-dark);
-    transform:translateY(-2px);
-    box-shadow: 0 4px 12px rgba(20,60,56,0.06);
-}
-.species-filter{display:flex;align-items:center;gap:8px}
-.species-filter label{font-weight:600;color:var(--muted)}
-#speciesSelect{
-    padding:8px 12px;
-    border-radius:8px;
-    border:1px solid #e6eef0;
-    background:linear-gradient(180deg,#fff,#fcffff);
-    min-width:160px;
-    font-weight:600;
-    color:var(--text);
-}
-
-.search-filter{margin-left:auto;display:flex;align-items:center;gap:8px}
-#searchInput{
-    padding:10px 14px;
-    width:220px;
-    border:1px solid #e6eef0;
-    border-radius:10px;
-    background:#fff;
-    box-shadow:0 2px 6px rgba(12,20,18,0.03) inset;
-}
-
-/* PET GRID - cards styled to match other pages' card look */
-.pets-grid{
-    display:grid;
-    grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
-    gap:18px;
-    margin-top:12px;
-}
-.pet-card{
-    background:var(--card);
-    border-radius:var(--radius);
-    padding:12px;
-    box-shadow:var(--shadow);
-    transition:transform .16s ease, box-shadow .16s ease;
-    min-height:280px;
-    display:flex;
-    flex-direction:column;
-    overflow:hidden;
-    position:relative;
-    border:1px solid rgba(10,20,20,0.03);
-}
-.pet-card:hover{transform:translateY(-8px);box-shadow:0 12px 34px rgba(16,24,40,0.12)}
-.pet-media{
-    position:relative;
-    border-radius:10px;
-    overflow:hidden;
-    height:160px;
-    margin-bottom:10px;
-    background:linear-gradient(180deg,#f8fafb,#eef6f5);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-.pet-media img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-}
-.badges{
-    position:absolute;
-    top:12px;
-    left:12px;
-    display:flex;
-    gap:8px;
-}
-.badge{
-    background:rgba(255,255,255,0.9);
-    color:var(--brand-dark);
-    padding:6px 8px;
-    border-radius:8px;
+    background:linear-gradient(90deg,#f0fff5,#ecffef);
+    color:#0a7a3a;
+    border:1px solid #ccf3d6;
     font-weight:700;
-    font-size:0.8rem;
-    box-shadow:0 4px 10px rgba(20,60,56,0.06);
+    opacity:0;
+    transform: translateY(-8px) scale(0.98);
+    transition: transform .28s cubic-bezier(.2,.9,.3,1), opacity .28s ease;
+    will-change: transform, opacity;
 }
-.age-badge{
-    position:absolute;
-    top:12px;
-    right:12px;
-    background:rgba(0,0,0,0.6);
-    color:#fff;
-    padding:6px 8px;
-    border-radius:8px;
-    font-weight:600;
-    font-size:0.8rem;
-}
-.pet-body{
-    padding:6px 2px 4px;
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    flex:1 1 auto;
-}
-.pet-card h3{
-    margin:0;
-    font-size:1.05rem;
-    color:var(--text);
-}
-.pet-card .meta{color:var(--muted);font-size:0.92rem;margin-bottom:2px}
-.pet-card p{margin:0;color:#334155;font-size:0.95rem}
-.pet-actions{
-    display:flex;
-    gap:8px;
-    align-items:center;
-    margin-top:auto;
-}
-.btn{
-    padding:8px 12px;
-    border-radius:8px;
-    border:none;
-    cursor:pointer;
-    font-weight:700;
-    transition:transform .12s ease, box-shadow .12s ease;
-}
-.btn-light{
-    background:transparent;
-    color:var(--brand-dark);
-    border:1px solid rgba(36,99,95,0.08);
-}
-.btn-primary{
-    background:linear-gradient(180deg,var(--brand) 0%, var(--brand-dark) 100%);
-    color:#fff;
-    box-shadow: 0 6px 16px rgba(36,99,95,0.16);
-}
-.btn-primary:hover{transform:translateY(-2px)}
+.card-toast.show{ opacity:1; transform: translateY(0) scale(1); }
 
-/* Footer - same structure as Vol.css */
-.footer{
-    margin-top:36px;
-    background:#101529;
-    color:#fff;
-    padding:22px 0;
+/* Visible success state that replaces the adopt button after adoption */
+.adopt-success {
+    display: inline-block;
+    background: linear-gradient(90deg,#1fb97a 0%,#5be6a9 100%);
+    color: #fff;
+    border: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: default;
+    box-shadow: 0 8px 18px rgba(31,185,122,0.16);
 }
-.footer .footer-content{text-align:center}
-.footer-bottom{text-align:center;margin-top:8px;font-size:0.9rem;color:#cbd5e1}
 
-/* Responsive tweaks */
-@media (max-width:900px){
-    .container{padding:12px}
-    #searchInput{width:160px}
+/* Fade out and collapse the card when removing (kept for potential future use) */
+.pet-card.removing{ transition: opacity .36s ease, transform .36s ease; opacity:0; transform: scale(.98); height:0; padding:0; margin:0; overflow:hidden }
+
+/* FOOTER (same as Page1) */
+.footer {
+    background-color: #051650;
+    color: #ffffff;
+    text-align: center;
+    padding: 25px 15px;
+    font-family: Arial, sans-serif;
+    margin-top: 36px;
 }
-@media (max-width:600px){
-    .nav-bar ul{flex-wrap:wrap}
-    #searchInput{width:120px}
-    .pets-grid{grid-template-columns:repeat(1,1fr)}
-    .badges{left:10px;top:10px}
-    .age-badge{right:10px;top:10px}
+
+.footer-content h3 {
+    margin: 0;
+    font-size: 1.3rem;
 }
-/* Pets.css - aligned with the same look as other
+
+.footer-content p {
+    margin: 6px 0 0;
+    color: #d0dcff;
+    font-size: 0.95rem;
+}
+
+.footer-bottom {
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 0.85rem;
+    color: #d0dcff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #searchInput {
+        width: 100%;
+    }
+}
+
+/* small badge shown on the card when adoption was requested */
+.adopt-badge{
+    max-width: 1100px;
+    margin: 12px auto;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: linear-gradient(90deg,#ecffef,#f0fff5);
+    color: #0a7a3a;
+    border: 1px solid #ccf3d6;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(31,185,122,0.12);
+}
